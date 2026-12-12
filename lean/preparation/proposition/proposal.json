@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 1$ and fix a reference orthonormal basis of $\\mathbb C^d$.",
+      "id": "finite-reference-space",
+      "lean_fragment": "def wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state is a positive semidefinite matrix of trace one. Write $\\Delta(\\rho)$ for the diagonal part of $\\rho$ in this basis and $\\mathcal I_d$ for the set of all states diagonal in that basis.",
+      "id": "incoherent-density-matrices",
+      "lean_fragment": "      fun ρ => ∑ a : Fin k, kraus a * ρ * Matrix.conjTranspose (kraus a)\n    let incoherent : Set (Matrix (Fin d) (Fin d) ℂ) :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Phi$ be any completely positive trace-preserving linear map on $M_d(\\mathbb C)$. Equivalently, allow every finite Kraus family $(K_a)_a$ with $\\sum_a K_a^\\dagger K_a=I_d$ and $\\Phi(A)=\\sum_a K_a A K_a^\\dagger$.",
+      "id": "finite-kraus-channel",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d k : ℕ) (_ : 0 < d) (kraus : Fin k → Matrix (Fin d) (Fin d) ℂ),\n    (∑ a : Fin k, Matrix.conjTranspose (kraus a) * kraus a) = 1 →\n    let channel : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_{\\ell_1}(\\rho)=\\sum_{i\\ne j}|\\rho_{ij}|",
+      "id": "entrywise-coherence",
+      "lean_fragment": "      {δ | δ.PosSemidef ∧ δ.trace = 1 ∧ ∀ i j, i ≠ j → δ i j = 0}\n    let coherenceL1 : Matrix (Fin d) (Fin d) ℂ → ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(\\rho)=-\\operatorname{Tr}(\\rho\\log_2\\rho).\n$$\nThe entropy is evaluated on the eigenvalues, with the contribution at zero given by $0\\log_2 0=0$.",
+      "id": "base-two-entropy",
+      "lean_fragment": "      fun ρ => ∑ i : Fin d, ∑ j : Fin d, if i = j then 0 else ‖ρ i j‖\n    let entropy : Matrix (Fin d) (Fin d) ℂ → ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_r(\\rho)=S(\\Delta(\\rho))-S(\\rho)",
+      "id": "relative-entropy-coherence",
+      "lean_fragment": "      fun ρ => -(Matrix.trace (cfc (fun x : ℝ => x * Real.logb 2 x) ρ)).re\n    let coherenceRel : Matrix (Fin d) (Fin d) ℂ → ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $X\\in\\{\\ell_1,r\\}$, define the ordinary cohering power of $\\Phi$ by\n$$\n\\mathcal C_X(\\Phi)=\\max_{\\delta\\in\\mathcal I_d}C_X\\bigl(\\Phi(\\delta)\\bigr).\n$$",
+      "id": "ordinary-attained-powers",
+      "lean_fragment": "      fun ρ => entropy (Matrix.diagonal (fun i => ρ i i)) - entropy ρ\n    ∃ powerL1 powerRel : ℝ,\n      IsGreatest (Set.image (fun δ => coherenceL1 (channel δ)) incoherent) powerL1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every finite-dimensional quantum channel $\\Phi$ satisfy the full bound\n$$\n\\mathcal C_{\\ell_1}(\\Phi)\\ge\\max\\bigl\\{\\mathcal C_r(\\Phi),\\,2\\mathcal C_r(\\Phi)-1\\bigr\\}?\n$$",
+      "id": "full-channel-bound",
+      "lean_fragment": "      IsGreatest (Set.image (fun δ => coherenceRel (channel δ)) incoherent) powerRel ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44acfe3b5fb80e6c996cf4ae972ed17c116f1b9f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes bit entropy, covers every positive finite dimension and every quantum channel on the chosen reference space, and requires both separate input maxima to be attained.",
+      "credit": "Kaifeng Bu and Chunhe Xiong posed the channel question and proved the unitary case. Swapan Rana, Preeti Parashar and Maciej Lewenstein supplied the pure state bound. Trureturing proved the first comparison for all finite dimensional states.",
+      "motivation": "A general quantum channel can create mixed states from incoherent inputs. Bu and Xiong ask whether the entrywise cohering power still bounds both the relative entropy cohering power and twice that power minus one.",
+      "statement": "For each $X\\in\\{\\ell_1,r\\}$, define the ordinary cohering power of $\\Phi$ by\n$$\n\\mathcal C_X(\\Phi)=\\max_{\\delta\\in\\mathcal I_d}C_X\\bigl(\\Phi(\\delta)\\bigr).\n$$\nDoes every finite-dimensional quantum channel $\\Phi$ satisfy the full bound\n$$\n\\mathcal C_{\\ell_1}(\\Phi)\\ge\\max\\bigl\\{\\mathcal C_r(\\Phi),\\,2\\mathcal C_r(\\Phi)-1\\bigr\\}?\n$$",
+      "title": "Bu and Xiong’s Cohering Power Bound for Quantum Channels"
+    },
+    "zh": {
+      "contribution": "形式命题固定以比特计量的熵，覆盖参考空间上任意正有限维量子信道，并要求两种相干生成能力分别取到最大值。",
+      "credit": "Kaifeng Bu 与 Chunhe Xiong 提出任意信道的推广问题并证明酉操作情形。Swapan Rana、Preeti Parashar 与 Maciej Lewenstein 给出纯态的两项界。Trureturing 证明所有有限维量子态的第一项比较。",
+      "motivation": "一般量子信道能把非相干输入变为混态。Kaifeng Bu 与 Chunhe Xiong 询问，按非对角矩阵元模长和计算的相干生成能力，是否至少等于相对熵相干生成能力，且至少等于后者的两倍减一。",
+      "statement": "对每个 $X\\in\\{\\ell_1,r\\}$，定义 $\\Phi$ 的普通相干生成能力为\n$$\n\\mathcal C_X(\\Phi)=\\max_{\\delta\\in\\mathcal I_d}C_X\\bigl(\\Phi(\\delta)\\bigr).\n$$\n是否每个有限维量子信道 $\\Phi$ 都满足完整的界\n$$\n\\mathcal C_{\\ell_1}(\\Phi)\\ge\\max\\bigl\\{\\mathcal C_r(\\Phi),\\,2\\mathcal C_r(\\Phi)-1\\bigr\\}?\n$$",
+      "title": "Bu 与 Xiong 的量子信道相干生成能力界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024154-6B1B-CoheringPowerBoundForQuantumChannels",
+  "review_scope": {
+    "boundary_cases": "Dimension one is included. The empty Kraus family cannot be normalized in positive dimension. The spectral entropy at a zero eigenvalue uses the continuous zero value.",
+    "correspondence": {
+      "conclusion": "The entrywise cohering power is at least the larger of the relative entropy cohering power and twice that power minus one.",
+      "correspondence": "Finite Kraus families express all such channels. The set of diagonal states and the spectral entropy reproduce the source definitions, and the two greatest-element requirements express actual ordinary maxima.",
+      "definitions": "Section Two, Equations Two through Four, defines entrywise coherence, relative entropy coherence and ordinary cohering power over incoherent states. The appendix and reference Thirty-Two fix bit entropy.",
+      "hypotheses": "The target ranges over all positive finite dimensions and all normalized finite Kraus families on one fixed reference space. A state is a positive semidefinite complex matrix of trace one.",
+      "reviewer": "site-review-HpsVoeH79w8V7eTF2fekhgTqot7fERCVvA3EDlvJZt8",
+      "scope": "The two-term channel question is due to Bu and Xiong. Their unitary result, the pure-state bound of Rana, Parashar and Lewenstein, and the fixed Trureturing proof of the first branch give the recorded partial results.",
+      "source_statement": "In arXiv version two, Section Three on page four asks immediately after Proposition Six whether Equation Fourteen holds for every quantum operation."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses complex matrices, positive semidefiniteness, finite sums, matrix trace, continuous functional calculus and greatest elements. Kraus representation and finite-dimensional spectral calculus justify the correspondence.",
+    "domains": "Every positive finite dimension, every finite normalized Kraus representation, all diagonal input density matrices, and all ranks of output states are covered. Matrices are expressed in the fixed orthonormal reference basis.",
+    "nonvacuity": "The identity channel exists in each positive dimension, the input set has a basis projector and is compact, and the two continuous output measures attain their own maxima on it.",
+    "preparer": "site-publication-44acfe3b5fb80e6c996cf4ae972ed17c116f1b9f",
+    "reviewer": "site-review-HpsVoeH79w8V7eTF2fekhgTqot7fERCVvA3EDlvJZt8",
+    "source_sha256": "e38e635fdf32d86542b12b330c68476b489ba5add89da1951b675db29886a0dc",
+    "target_digest": "ef19940dc0b30baf32ce1cfc6308f5067531eda5526c8cc268e5511ad3864f38"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kaifeng Bu",
+      "Chunhe Xiong"
+    ],
+    "locator": "Page four, Section Three, paragraph immediately after the proof of Proposition Six, referring to Equation Fourteen. Definitions in Section Two, Equations Two to Four. The closing discussion in Section Six returns to the comparison.",
+    "path": "README.md",
+    "prior_credit": "Bu and Xiong proved the bound for unitary operations in Proposition Six, using the pure-state bound of Swapan Rana, Preeti Parashar and Maciej Lewenstein. Trureturing proved the first statewise comparison for all finite-dimensional states. It yields the first term of the bound on ordinary cohering power after maximizing over the same incoherent inputs.",
+    "revision": "44acfe3b5fb80e6c996cf4ae972ed17c116f1b9f",
+    "sha256": "e38e635fdf32d86542b12b330c68476b489ba5add89da1951b675db29886a0dc"
+  },
+  "source_digest": "e38e635fdf32d86542b12b330c68476b489ba5add89da1951b675db29886a0dc",
+  "sources": {
+    "README.md": {
+      "sha256": "e38e635fdf32d86542b12b330c68476b489ba5add89da1951b675db29886a0dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators NNReal Topology ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d k : ℕ) (_ : 0 < d) (kraus : Fin k → Matrix (Fin d) (Fin d) ℂ),\n    (∑ a : Fin k, Matrix.conjTranspose (kraus a) * kraus a) = 1 →\n    let channel : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ :=\n      fun ρ => ∑ a : Fin k, kraus a * ρ * Matrix.conjTranspose (kraus a)\n    let incoherent : Set (Matrix (Fin d) (Fin d) ℂ) :=\n      {δ | δ.PosSemidef ∧ δ.trace = 1 ∧ ∀ i j, i ≠ j → δ i j = 0}\n    let coherenceL1 : Matrix (Fin d) (Fin d) ℂ → ℝ :=\n      fun ρ => ∑ i : Fin d, ∑ j : Fin d, if i = j then 0 else ‖ρ i j‖\n    let entropy : Matrix (Fin d) (Fin d) ℂ → ℝ :=\n      fun ρ => -(Matrix.trace (cfc (fun x : ℝ => x * Real.logb 2 x) ρ)).re\n    let coherenceRel : Matrix (Fin d) (Fin d) ℂ → ℝ :=\n      fun ρ => entropy (Matrix.diagonal (fun i => ρ i i)) - entropy ρ\n    ∃ powerL1 powerRel : ℝ,\n      IsGreatest (Set.image (fun δ => coherenceL1 (channel δ)) incoherent) powerL1 ∧\n      IsGreatest (Set.image (fun δ => coherenceRel (channel δ)) incoherent) powerRel ∧\n      max powerRel (2 * powerRel - 1) ≤ powerL1\n",
+    "state": "preparing",
+    "target_digest": "ef19940dc0b30baf32ce1cfc6308f5067531eda5526c8cc268e5511ad3864f38"
+  },
+  "target_id": "proposition"
+}
