@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one contains the unit state and yields zero for both coherence measures.",
+      "clause": "finite-reference-space",
+      "conclusion": "The channel comparison is required in every such dimension under the displayed trace-preservation constraint.",
+      "definitions": "The standard coordinates on complex matrices implement the fixed reference orthonormal basis in the paper.",
+      "dependencies": "Finite index types and complex matrices identify the chosen Hilbert space with complex coordinate space.",
+      "hypotheses": "Positive dimension is explicit, and no lower bound greater than one is imposed.",
+      "nonvacuity": "The identity matrix as a one-member Kraus family supplies a channel in every allowed dimension.",
+      "quantifiers": "The proposition ranges over each positive finite dimension and every finite Kraus family on that space.",
+      "scope_and_credit": "Bu and Xiong ask about arbitrary quantum operations in the finite-dimensional framework of Sections Two and Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A diagonal state may have zero entries, and the set includes every rank-one basis projector.",
+      "clause": "incoherent-density-matrices",
+      "conclusion": "Both image sets in the conclusion use the same full set of diagonal density matrices.",
+      "definitions": "The predicate combines positive semidefiniteness, trace one and vanishing entries at every pair of unequal indices.",
+      "dependencies": "The set comprehension uses Mathlib matrix positivity and trace and the reference basis coordinate indices.",
+      "hypotheses": "The diagonal condition applies to input states, while an allowed channel may produce coherent output states.",
+      "nonvacuity": "For positive dimension each basis projector has positive semidefinite matrix, trace one and diagonal support.",
+      "quantifiers": "The input set includes every diagonal density matrix on the fixed space, including convex combinations of basis states.",
+      "scope_and_credit": "Section Two fixes the incoherent-state convention used by Equation Four for ordinary cohering power.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family fails normalization in positive dimension, so allowing a zero family size adds no channel.",
+      "clause": "finite-kraus-channel",
+      "conclusion": "Every output of an allowed channel on a density matrix is again positive semidefinite and has trace one.",
+      "definitions": "The channel is the sum of conjugations by the Kraus operators, with the adjoint on the right of each input product.",
+      "dependencies": "Finite-dimensional Kraus representation gives complete positivity in one direction and describes each completely positive map in the other.",
+      "hypotheses": "The sum of the adjoint times each operator equals the identity, giving the trace-preservation condition.",
+      "nonvacuity": "A single identity Kraus operator satisfies normalization, and finite Kraus representations cover the allowed channels.",
+      "quantifiers": "The universal quantifiers allow every finite number of Kraus operators and every family of the indicated square matrices.",
+      "scope_and_credit": "The question after Proposition Six allows every quantum operation, including channels with mixed outputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one all entries are diagonal, so the sum is zero without a separate convention.",
+      "clause": "entrywise-coherence",
+      "conclusion": "The definition returns the real entrywise coherence measure in Equation Two and supplies the left-hand power.",
+      "definitions": "The summand is the complex modulus of a matrix entry off the diagonal and zero on the diagonal.",
+      "dependencies": "The complex norm at each entry computes its absolute value, and finite sums enumerate all ordered pairs exactly once.",
+      "hypotheses": "The physical application is to channel outputs from diagonal density matrices, with no rank restriction.",
+      "nonvacuity": "The measure applies to both diagonal outputs with value zero and coherent outputs with nonzero terms.",
+      "quantifiers": "The two sums range over all ordered pairs of coordinate indices in the finite reference space.",
+      "scope_and_credit": "The frozen definition follows Bu and Xiong Equation Two and agrees with the state measure of Rana, Parashar and Lewenstein.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar term at zero contributes zero, and a unit eigenvalue also contributes zero.",
+      "clause": "base-two-entropy",
+      "conclusion": "The returned quantity is the von Neumann entropy in bits, as required by the affine constant in the source.",
+      "definitions": "The real trace of the spectral function is negated, and the scalar function uses the base-two logarithm times its input.",
+      "dependencies": "The spectral interpretation uses Mathlib continuous functional calculus on Hermitian matrices and the ordinary matrix trace.",
+      "hypotheses": "Positive semidefiniteness makes the spectrum nonnegative, and the spectral function extends continuously at zero.",
+      "nonvacuity": "Both pure states and full-rank density matrices fall within the entropy convention used in the target.",
+      "quantifiers": "The entropy expression is evaluated on every output state and its diagonal part, with all eigenvalues included.",
+      "scope_and_credit": "The base is explicit in the source appendix and in the state entropy convention of reference Thirty-Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On diagonal states the two entropy terms coincide, and singular states are covered by the zero convention.",
+      "clause": "relative-entropy-coherence",
+      "conclusion": "Subtracting the original state entropy from that of its diagonal part gives the relative entropy of coherence.",
+      "definitions": "The diagonal matrix keeps every diagonal entry in the chosen basis, and its entropy is taken first in the difference.",
+      "dependencies": "Matrix diagonal construction preserves the diagonal entries and removes off-diagonal entries, using the preceding entropy definition.",
+      "hypotheses": "A density matrix and its diagonal part are both states, so each entropy uses the same spectral convention.",
+      "nonvacuity": "The difference is defined for every channel output and includes cases with positive coherence.",
+      "quantifiers": "The coherence measure is evaluated for each state output before taking its ordinary cohering power.",
+      "scope_and_credit": "Equation Three of Bu and Xiong gives the difference, and Section Three of Rana, Parashar and Lewenstein specifies bit entropy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Channels that send all incoherent inputs to diagonal states have both attained maxima equal to zero.",
+      "clause": "ordinary-attained-powers",
+      "conclusion": "The existence clauses give the ordinary cohering powers used in Equation Four for the two specified measures.",
+      "definitions": "Each greatest-element assertion includes membership in its image set, which gives attainment as well as an upper bound.",
+      "dependencies": "Linearity makes the finite Kraus map continuous, and spectral entropy is continuous on finite-dimensional states including at zero.",
+      "hypotheses": "Both maxima use incoherent inputs, and each value has its own witness from that shared set.",
+      "nonvacuity": "The incoherent inputs form a nonempty compact finite probability simplex, and both measures are continuous on channel outputs.",
+      "quantifiers": "For each allowed channel there are two real maximum values, each bounding all outputs for its own measure.",
+      "scope_and_credit": "Equation Four specifies ordinary cohering power, and Equation Five treats the separate generalized power.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two branches coincide when relative-entropy power is one, and the affine branch is stronger above one.",
+      "clause": "full-channel-bound",
+      "conclusion": "In Lean the larger of the two right-hand bounds in the manuscript is at most the entrywise cohering power, giving exactly the displayed direction.",
+      "definitions": "The maximum on the left in Lean is the larger of the relative-entropy power and twice that power minus one.",
+      "dependencies": "Spectral coherence, the common incoherent input set and the two attained maxima determine both branches of the same comparison.",
+      "hypotheses": "The only channel constraints are positive finite dimension and trace-preserving Kraus normalization.",
+      "nonvacuity": "The identity channel supplies a meaningful zero-power case, and arbitrary finite mixed outputs are allowed.",
+      "quantifiers": "The inequality applies to the two maxima of the same channel for every positive dimension and every normalized finite Kraus representation.",
+      "scope_and_credit": "Bu and Xiong prove the bound for unitaries and pose its full channel extension after Proposition Six. The fixed Trureturing theorem covers the first branch.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "32bbb04d7401ec6cab95dc16109cf7f65cd28e6f744ac5beebcc28de9552b674",
+  "repository": "lean4human/L4H-20261212-024154-6B1B-CoheringPowerBoundForQuantumChannels",
+  "reviewer_operation": "site-review-HpsVoeH79w8V7eTF2fekhgTqot7fERCVvA3EDlvJZt8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Bu and Xiong explicitly ask whether their two-term Equation Fourteen extends to every quantum operation. All named measures and the common incoherent input domain are reproduced from Section Two, and bit entropy follows the appendix and reference Thirty-Two. Positive finite dimension and the Kraus normalization express the channel domain, and the two greatest-element clauses express attained maxima with separate witnesses. The final comparison includes the relative entropy power and its affine transform in the required direction. Proposition Six gives the unitary special case. The statewise comparison of Rana, Parashar and Lewenstein, as settled by the fixed Trureturing theorem, supplies the first branch.",
+  "source_digest": "e38e635fdf32d86542b12b330c68476b489ba5add89da1951b675db29886a0dc",
+  "target_id": "proposition"
+}
