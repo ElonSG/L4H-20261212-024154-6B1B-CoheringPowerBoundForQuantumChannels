@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024154-6B1B-CoheringPowerBoundForQuantumChannels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $X\\in\\{\\ell_1,r\\}$, define the ordinary cohering power of $\\Phi$ by\n$$\n\\mathcal C_X(\\Phi)=\\max_{\\delta\\in\\mathcal I_d}C_X\\bigl(\\Phi(\\delta)\\bigr).\n$$\nDoes every finite-dimensional quantum channel $\\Phi$ satisfy the full bound\n$$\n\\mathcal C_{\\ell_1}(\\Phi)\\ge\\max\\bigl\\{\\mathcal C_r(\\Phi),\\,2\\mathcal C_r(\\Phi)-1\\bigr\\}?\n$$",
+          "title": "Bu and Xiong’s Cohering Power Bound for Quantum Channels",
+          "value": "The question asks whether the two bounds established for unitary operations continue to hold for arbitrary channels, which may produce mixed outputs even from pure incoherent inputs."
+        },
+        "zh": {
+          "statement": "对每个 $X\\in\\{\\ell_1,r\\}$，定义 $\\Phi$ 的普通相干生成能力为\n$$\n\\mathcal C_X(\\Phi)=\\max_{\\delta\\in\\mathcal I_d}C_X\\bigl(\\Phi(\\delta)\\bigr).\n$$\n是否每个有限维量子信道 $\\Phi$ 都满足完整的界\n$$\n\\mathcal C_{\\ell_1}(\\Phi)\\ge\\max\\bigl\\{\\mathcal C_r(\\Phi),\\,2\\mathcal C_r(\\Phi)-1\\bigr\\}?\n$$",
+          "title": "Bu 与 Xiong 的量子信道相干生成能力界",
+          "value": "该题询问酉操作的两项界能否推广到任意量子信道。一般信道即使以纯非相干态为输入，也可能输出混态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kaifeng Bu",
+          "Chunhe Xiong"
+        ],
+        "locator": "Page four, Section Three, paragraph immediately after the proof of Proposition Six, referring to Equation Fourteen. Definitions in Section Two, Equations Two to Four. The closing discussion in Section Six returns to the comparison.",
+        "path": "README.md",
+        "prior_credit": "Bu and Xiong proved the bound for unitary operations in Proposition Six, using the pure-state bound of Swapan Rana, Preeti Parashar and Maciej Lewenstein. Trureturing proved the first statewise comparison for all finite-dimensional states. It yields the first term of the bound on ordinary cohering power after maximizing over the same incoherent inputs.",
+        "revision": "44acfe3b5fb80e6c996cf4ae972ed17c116f1b9f",
+        "sha256": "e38e635fdf32d86542b12b330c68476b489ba5add89da1951b675db29886a0dc"
+      },
+      "state": "preparing",
+      "target_digest": "ef19940dc0b30baf32ce1cfc6308f5067531eda5526c8cc268e5511ad3864f38"
+    }
+  }
 }
