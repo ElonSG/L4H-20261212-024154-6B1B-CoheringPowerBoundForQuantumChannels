@@ -24,6 +24,30 @@
           "value": "该题询问酉操作的两项界能否推广到任意量子信道。一般信道即使以纯非相干态为输入，也可能输出混态。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is included. The empty Kraus family cannot be normalized in positive dimension. The spectral entropy at a zero eigenvalue uses the continuous zero value.",
+        "correspondence": {
+          "conclusion": "The entrywise cohering power is at least the larger of the relative entropy cohering power and twice that power minus one.",
+          "correspondence": "Finite Kraus families express all such channels. The set of diagonal states and the spectral entropy reproduce the source definitions, and the two greatest-element requirements express actual ordinary maxima.",
+          "definitions": "Section Two, Equations Two through Four, defines entrywise coherence, relative entropy coherence and ordinary cohering power over incoherent states. The appendix and reference Thirty-Two fix bit entropy.",
+          "hypotheses": "The target ranges over all positive finite dimensions and all normalized finite Kraus families on one fixed reference space. A state is a positive semidefinite complex matrix of trace one.",
+          "reviewer": "site-review-HpsVoeH79w8V7eTF2fekhgTqot7fERCVvA3EDlvJZt8",
+          "scope": "The two-term channel question is due to Bu and Xiong. Their unitary result, the pure-state bound of Rana, Parashar and Lewenstein, and the fixed Trureturing proof of the first branch give the recorded partial results.",
+          "source_statement": "In arXiv version two, Section Three on page four asks immediately after Proposition Six whether Equation Fourteen holds for every quantum operation."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses complex matrices, positive semidefiniteness, finite sums, matrix trace, continuous functional calculus and greatest elements. Kraus representation and finite-dimensional spectral calculus justify the correspondence.",
+        "domains": "Every positive finite dimension, every finite normalized Kraus representation, all diagonal input density matrices, and all ranks of output states are covered. Matrices are expressed in the fixed orthonormal reference basis.",
+        "evidence": {
+          "audit_sha256": "80e5342392c0ed735b68ab153048d09bc135f735823ea4e9d4b6169a5d13ecfd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "32bbb04d7401ec6cab95dc16109cf7f65cd28e6f744ac5beebcc28de9552b674"
+        },
+        "nonvacuity": "The identity channel exists in each positive dimension, the input set has a basis projector and is compact, and the two continuous output measures attain their own maxima on it.",
+        "preparer": "site-publication-44acfe3b5fb80e6c996cf4ae972ed17c116f1b9f",
+        "reviewer": "site-review-HpsVoeH79w8V7eTF2fekhgTqot7fERCVvA3EDlvJZt8",
+        "source_sha256": "e38e635fdf32d86542b12b330c68476b489ba5add89da1951b675db29886a0dc",
+        "target_digest": "ef19940dc0b30baf32ce1cfc6308f5067531eda5526c8cc268e5511ad3864f38"
+      },
       "source": {
         "authors": [
           "Kaifeng Bu",
@@ -35,7 +59,7 @@
         "revision": "44acfe3b5fb80e6c996cf4ae972ed17c116f1b9f",
         "sha256": "e38e635fdf32d86542b12b330c68476b489ba5add89da1951b675db29886a0dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ef19940dc0b30baf32ce1cfc6308f5067531eda5526c8cc268e5511ad3864f38"
     }
   }
