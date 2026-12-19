@@ -3,12 +3,10 @@ import Target
 open scoped BigOperators NNReal Topology ComplexOrder MatrixOrder Matrix.Norms.L2Operator
 open Matrix
 
-noncomputable section
-
 private abbrev M3 := Matrix (Fin 3) (Fin 3) ℂ
-private def uniformState : M3 := fun _ _ => (1 : ℂ)/3
-private def amp : ℂ := (Real.sqrt (1/3 : ℝ) : ℂ)
-private def prepareK (a : Fin 3) : M3 := fun _ j => if j=a then amp else 0
+private noncomputable def uniformState : M3 := fun _ _ => (1 : ℂ)/3
+private noncomputable def amp : ℂ := (Real.sqrt (1/3 : ℝ) : ℂ)
+private noncomputable def prepareK (a : Fin 3) : M3 := fun _ j => if j=a then amp else 0
 
 private theorem amp_star : star amp=amp := by simp [amp]
 private theorem amp_mul : amp*amp=(1:ℂ)/3 := by
@@ -80,8 +78,6 @@ private theorem log_three_bound : 3/2 < Real.logb 2 3 := by
   norm_num at h
   linarith
 
-#print axioms uniform_entropy_cfc
-#print axioms uniform_diag_entropy
 
 theorem wishpool_disproof : ¬wishpool_target_prop := by
   intro h
