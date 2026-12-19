@@ -94,5 +94,3 @@ theorem wishpool_disproof : ¬wishpool_target_prop := by
   have hbound := (le_max_right powerRel (2*powerRel-1)).trans hle
   rw [←heq,←heq'] at hbound
   linarith [log_three_bound]
-
-#print axioms wishpool_disproof
